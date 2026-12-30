@@ -3,10 +3,10 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import java.util.Arrays;
 import org.junit.jupiter.api.Test;
 
-// Characterization test: mendokumentasikan perilaku kode lama sebelum refactoring, termasuk yang terlihat aneh.
+// Characterization test: mengunci perilaku LAMA, termasuk yang terlihat aneh.
 class GraderTest {
     private static Question q(String type, String answer, int points) {
-        return new Question(type, "?", answer, points);
+        return Question.of(type, "?", answer, points);
     }
 
     private static int score(Question question, String... responses) {
