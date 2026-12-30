@@ -1,5 +1,5 @@
 // Grader - legacy quiz/exam scoring.  javac Grader.java && java Grader
-//replace magic numbers in grade bands
+//extract method gradeFor
 import java.util.*;
 
 class Question {
@@ -41,12 +41,13 @@ public class Grader {
     String report(Submission sub) {
         int s = score(sub); int max = maxScore();
         double pct = max == 0 ? 0 : (s * 100.0 / max);
-        String grade;
-        if (pct >= GRADE_A_MIN) grade = "A";
-        else if (pct >= GRADE_B_MIN) grade = "B";
-        else if (pct >= GRADE_C_MIN) grade = "C";
-        else grade = "F";
-        return sub.student + ": " + s + "/" + max + " (" + pct + "%) -> " + grade;
+        return sub.student + ": " + s + "/" + max + " (" + pct + "%) -> " + gradeFor(pct);
+    }
+    private String gradeFor(double pct) {
+        if (pct >= GRADE_A_MIN) return "A";
+        if (pct >= GRADE_B_MIN) return "B";
+        if (pct >= GRADE_C_MIN) return "C";
+        return "F";
     }
     public static void main(String[] a) {
         Grader g = new Grader();
