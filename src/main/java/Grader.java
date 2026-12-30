@@ -39,10 +39,10 @@ public class Grader {
     }
     public static void main(String[] a) {
         Grader g = new Grader();
-        g.add(Question.of("mc", "2+2?", "4", 10));
-        g.add(Question.of("tf", "Java is OO?", "true", 5));
-        g.add(Question.of("short", "Capital of France?", "Paris", 15));
-        g.add(Question.of("multi", "Even numbers?", "2,4,6", 20));
+        g.add(Question.of(QuestionType.MC, "2+2?", "4", 10));
+        g.add(Question.of(QuestionType.TF, "Java is OO?", "true", 5));
+        g.add(Question.of(QuestionType.SHORT, "Capital of France?", "Paris", 15));
+        g.add(Question.of(QuestionType.MULTI, "Even numbers?", "2,4,6", 20));
         System.out.println(g.report(new Submission("Ana", Arrays.asList("4", "true", "paris", "6,2,4"))));
         System.out.println(g.report(new Submission("Budi", Arrays.asList("3", "true", "London", "2,4"))));
     }

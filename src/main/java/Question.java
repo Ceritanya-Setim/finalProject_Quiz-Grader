@@ -11,12 +11,12 @@ abstract class Question {
 
     abstract boolean isCorrect(String response);
 
-    static Question of(String type, String prompt, String answer, int points) {
+    static Question of(QuestionType type, String prompt, String answer, int points) {
         return switch (type) {
-            case "mc", "tf" -> new ExactQuestion(prompt, answer, points);
-            case "short" -> new ShortAnswerQuestion(prompt, answer, points);
-            case "multi" -> new MultiSelectQuestion(prompt, answer, points);
-            default -> new UnknownQuestion(prompt, answer, points);
+            case MC, TF -> new ExactQuestion(prompt, answer, points);
+            case SHORT -> new ShortAnswerQuestion(prompt, answer, points);
+            case MULTI -> new MultiSelectQuestion(prompt, answer, points);
+            case UNKNOWN -> new UnknownQuestion(prompt, answer, points);
         };
     }
 }

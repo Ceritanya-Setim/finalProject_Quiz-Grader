@@ -6,7 +6,7 @@ import org.junit.jupiter.api.Test;
 // Characterization test: mengunci perilaku LAMA, termasuk yang terlihat aneh.
 class GraderTest {
     private static Question q(String type, String answer, int points) {
-        return Question.of(type, "?", answer, points);
+        return Question.of(QuestionType.from(type), "?", answer, points);
     }
 
     private static int score(Question question, String... responses) {
