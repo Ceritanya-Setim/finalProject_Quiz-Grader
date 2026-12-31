@@ -43,7 +43,8 @@ public class Grader {
         g.add(Question.of(QuestionType.TF, "Java is OO?", "true", 5));
         g.add(Question.of(QuestionType.SHORT, "Capital of France?", "Paris", 15));
         g.add(Question.of(QuestionType.MULTI, "Even numbers?", "2,4,6", 20));
-        System.out.println(g.report(new Submission("Ana", Arrays.asList("4", "true", "paris", "6,2,4"))));
-        System.out.println(g.report(new Submission("Budi", Arrays.asList("3", "true", "London", "2,4"))));
+        g.add(Question.of(QuestionType.NUMERIC, "Nilai pi?", "3.14:0.01", 10));
+        System.out.println(g.report(new Submission("Ana", Arrays.asList("4", "true", "paris", "6,2,4", "3.14"))));
+        System.out.println(g.report(new Submission("Budi", Arrays.asList("3", "true", "London", "2,4", "3"))));
     }
 }
