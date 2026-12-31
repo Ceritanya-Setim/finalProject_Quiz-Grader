@@ -1,5 +1,5 @@
 enum QuestionType {
-    MC("mc"), TF("tf"), SHORT("short"), MULTI("multi"), UNKNOWN("");
+    MC("mc"), TF("tf"), SHORT("short"), MULTI("multi"), NUMERIC("numeric"), UNKNOWN("");
 
     private final String code;
 

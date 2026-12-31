@@ -16,6 +16,7 @@ abstract class Question {
             case MC, TF -> new ExactQuestion(prompt, answer, points);
             case SHORT -> new ShortAnswerQuestion(prompt, answer, points);
             case MULTI -> new MultiSelectQuestion(prompt, answer, points);
+            case NUMERIC -> new NumericQuestion(prompt, answer, points);
             case UNKNOWN -> new UnknownQuestion(prompt, answer, points);
         };
     }
